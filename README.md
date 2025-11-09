@@ -16,15 +16,47 @@ The application employs SQLite as its database, with SQLAlchemy acting as the OR
 
 ## Installation
 
-There are two primary methods to install these modules:
+### **Recommended: Editable Installation for Development**
 
-1. **Direct Installation with pip**:
-   You can clone this repository and then use pip to install:
-   ```bash
-   git clone https://github.com/costa-rica/PersonalWebsite02Library.git
-   cd
-   pip install .
-   ```
+For active development, install the library in editable mode. This allows you to make changes to the library code without reinstalling:
+
+```bash
+# Clone the repository
+git clone https://github.com/costa-rica/PersonalWebsite02Library.git
+cd PersonalWebsite02Library
+
+# Activate your virtual environment (example)
+source /path/to/your/venv/bin/activate
+
+# Install in editable mode
+pip install -e .
+```
+
+With editable mode (`-e` flag), any changes you make to the library source code will immediately be available to your Flask application without reinstalling.
+
+### **Standard Installation**
+
+For production or when you don't need to modify the library:
+
+```bash
+# Clone the repository
+git clone https://github.com/costa-rica/PersonalWebsite02Library.git
+cd PersonalWebsite02Library
+
+# Activate your virtual environment
+source /path/to/your/venv/bin/activate
+
+# Install the package
+pip install .
+```
+
+**After installation**, verify all packages are installed:
+
+```bash
+pip show pw-library
+```
+
+You should see the package installed with all subpackages: `pw_config`, `pw_models`, `pw_tools`, `pw_tools.blog`, and `pw_tools._common`.
 
 ## .env
 
