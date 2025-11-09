@@ -48,6 +48,8 @@ class Users(Base, UserMixin):
         finally:
             db_session.close()  # Ensure the session is closed after use
 
+        return user
+
     def __repr__(self):
         return f'Users(id: {self.id}, email: {self.email}, permissions: {self.permissions})'
 
