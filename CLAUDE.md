@@ -9,6 +9,7 @@ PersonalWebsite02Library is a Python library package that provides essential mod
 ## Installation & Development
 
 **Install the library in editable mode (recommended for development):**
+
 ```bash
 # From the PersonalWebsite02Library directory
 pip install -e .
@@ -17,20 +18,24 @@ pip install -e .
 Editable mode allows changes to the library code to be immediately available without reinstalling.
 
 **Standard installation:**
+
 ```bash
 pip install .
 ```
 
 **Build the package:**
+
 ```bash
 python setup.py sdist bdist_wheel
 ```
 
 **Verify installation:**
 After installation, verify all subpackages are available:
+
 ```bash
 python -c "from setuptools import find_packages; print('\n'.join(find_packages()))"
 ```
+
 Should show: `pw_config`, `pw_models`, `pw_tools`, `pw_tools.blog`, `pw_tools._common`
 
 ## Environment Configuration
@@ -38,6 +43,7 @@ Should show: `pw_config`, `pw_models`, `pw_tools`, `pw_tools.blog`, `pw_tools._c
 This library requires a `.env` file with specific environment variables. The configuration is loaded at runtime via `pw_config/config.py`.
 
 **Critical environment variables:**
+
 - `FLASK_CONFIG_TYPE`: Determines configuration class ('dev', 'prod', or defaults to workstation)
 - `WS_CONFIG_TYPE`: Used by pw_tools for config selection (matches FLASK_CONFIG_TYPE pattern)
 - `DATABASE_ROOT`: Path to database directory
@@ -54,11 +60,13 @@ The library expects an external JSON configuration file (location specified by `
 ### Module Structure
 
 **pw_config/** - Configuration classes
+
 - `config.py`: Contains `ConfigBasic`, `ConfigWorkstation`, `ConfigDev`, `ConfigProd` classes
 - Loads settings from environment variables and external JSON config file
 - Sets up database paths, project resource directories, email configuration, and captcha settings
 
 **pw_models/** - SQLAlchemy ORM models
+
 - `Base.py`: Creates SQLAlchemy Base, engine, and DatabaseSession factory
 - `modelsUsers.py`: Contains two models:
   - `Users`: Authentication model with email, password, permissions, and password reset tokens
@@ -66,6 +74,7 @@ The library expects an external JSON configuration file (location specified by `
 - `config.py`: Small helper that imports the appropriate config based on environment
 
 **pw_tools/** - Utility functions
+
 - `_common/config_and_logger.py`: Sets up shared logger and config for tools
 - `blog/blog_upload_tools.py`: BeautifulSoup-based functions for processing blog post HTML:
   - Converting image src attributes to Jinja2 templates
@@ -79,9 +88,11 @@ The library expects an external JSON configuration file (location specified by `
 Uses SQLite with SQLAlchemy ORM. Database URI: `sqlite:///{DATABASE_ROOT}{DB_NAME_BLOGPOST}`
 
 **Key relationships:**
+
 - `Users.posts` → one-to-many with `BlogPosts` via `BlogPosts.user_id`
 
 **BlogPosts important fields:**
+
 - `post_dir_name`: Directory name in PROJECT_RESOURCES_ROOT/blog/posts/
 - `post_html_filename`: Main HTML file for the post
 - `image_filename_for_blogpost_home`: Featured image for blog index page
@@ -128,6 +139,7 @@ The blog upload tools process HTML from Word documents or hand-written HTML:
 ## Configuration Classes
 
 Three configuration classes inherit from `ConfigBasic`:
+
 - **ConfigWorkstation**: For local development (DEBUG=True)
 - **ConfigDev**: For development server (DEBUG=True, TEMPLATES_AUTO_RELOAD=True)
 - **ConfigProd**: For production (DEBUG=False, TESTING=False, PROPAGATE_EXCEPTIONS=True)

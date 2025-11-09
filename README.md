@@ -50,14 +50,6 @@ source /path/to/your/venv/bin/activate
 pip install .
 ```
 
-**After installation**, verify all packages are installed:
-
-```bash
-pip show pw-library
-```
-
-You should see the package installed with all subpackages: `pw_config`, `pw_models`, `pw_tools`, `pw_tools.blog`, and `pw_tools._common`.
-
 ## .env
 
 - Ubuntu server
